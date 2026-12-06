@@ -8,7 +8,7 @@ Toda prospecção de freela, emprego, consultoria ou parceria realizada no proje
 ## Fonte pública principal
 - Site institucional (quando a publicação estiver confirmada): URL obtida em Settings > Pages do GitHub. Não presumir que já esteja ativo.
 - Repositório: https://github.com/bernardoslavecristo/ekonomatica-site
-- Contato comercial: ekonomatica.consultoria@gmail.com
+- Contato comercial: comercial@ekonomatica.com.br
 - Portfólio: ChefLú, Kaggriculture AI, Impact Hub (desafio técnico, não implantação comercial), Simulador de Aluguéis e Nilo.
 - WhatsApp profissional: **pendente de número autorizado e link verificado**. Não publicar número pessoal sem confirmação.
 
@@ -26,7 +26,7 @@ Toda prospecção de freela, emprego, consultoria ou parceria realizada no proje
 6. Usar informações dos projetos apenas quando verificadas; não divulgar código sensível, credenciais, nomes de leads, dados internos ou resultados comerciais não comprovados.
 
 ## Mensagem-base para apresentação
-> Sou Bernardo de Paula Carvalho, responsável técnico pela Ekonomática, com foco em automação de processos, agentes autônomos de IA e integração de sistemas. Trabalho com n8n, Python, FastAPI, PostgreSQL, JavaScript, APIs REST e webhooks. Posso apresentar demonstrações de projetos como ChefLú, Kaggriculture AI e automação documental. Contato: ekonomatica.consultoria@gmail.com. Portfólio técnico: https://github.com/bernardoslavecristo/ekonomatica-site.
+> Sou Bernardo de Paula Carvalho, responsável técnico pela Ekonomática, com foco em automação de processos, agentes autônomos de IA e integração de sistemas. Trabalho com n8n, Python, FastAPI, PostgreSQL, JavaScript, APIs REST e webhooks. Posso apresentar demonstrações de projetos como ChefLú, Kaggriculture AI e automação documental. Contato: contato@ekonomatica.com.br. Portfólio técnico: https://github.com/bernardoslavecristo/ekonomatica-site.
 
 Adaptar a mensagem à oportunidade sem afirmar certificações, contratos ou resultados não documentados.
 

@@ -31,7 +31,7 @@ Validação automática do código: `.github/workflows/validate.yml` (GitHub Act
 - [ ] Confirmar detalhes e materiais do projeto Nilo
 - [ ] Testar acessibilidade, visual no Android e links finais
 
-Contato informado: ekonomatica.consultoria@gmail.com. Não publicar documentos internos, leads, credenciais ou valores sem autorização.
+Contato institucional: contato@ekonomatica.com.br. Propostas e parcerias: comercial@ekonomatica.com.br. Projetos técnicos: projetos@ekonomatica.com.br. Assuntos financeiros: financeiro@ekonomatica.com.br. Não publicar documentos internos, leads, credenciais ou valores sem autorização.
 
 ## Continuidade
 As decisões de produto, escopo, DNS e próxima etapa estão em [`DECISOES_E_CONTINUIDADE.md`](DECISOES_E_CONTINUIDADE.md). Consultar antes de propor a próxima ação ou mudar prioridades.
