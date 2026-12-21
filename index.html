@@ -82,7 +82,7 @@
     <h2 id="piloto-contabil-title">Saiba o que falta antes do fechamento</h2>
     <p>Começamos por uma competência: o agente acompanha quais documentos são esperados e alerta sua equipe sobre as pendências. O piloto é demonstrado primeiro com dados fictícios, sem acesso aos sistemas dos seus clientes.</p>
     <form class="solution-card" id="piloto-contabil-form" style="display:grid;gap:.85rem;max-width:42rem" aria-describedby="piloto-contabil-priv">
-      <label>Seu nome profissional <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="nome" autocomplete="name" maxlength="100" required></label>
+      <label>Seu nome profissional <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="nome" minlength="2" autocomplete="name" maxlength="100" required></label>
       <label>E-mail de trabalho <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="contato" type="email" autocomplete="email" maxlength="160" required></label>
       <label>O que está travando o fechamento? <textarea style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="necessidade" minlength="10" maxlength="550" rows="3" required></textarea></label>
       <label>Para quando precisa? <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="prazo" maxlength="90" placeholder="Ex.: antes do próximo fechamento" required></label>
@@ -103,12 +103,13 @@
   e.preventDefault();if(!form.reportValidity()||send.disabled)return;
   const fd=new FormData(form),read=k=>String(fd.get(k)||'').trim();
   const nome=read('nome'),contato=read('contato'),necessidade=read('necessidade'),prazo=read('prazo'),orcamento=read('orcamento');
-  if(!nome||necessidade.length<10||!prazo){status.textContent='Preencha seu nome, descreva a necessidade e informe o prazo.';return;}
+  if(nome.length<2||necessidade.length<10||!prazo){status.textContent='Preencha seu nome, descreva a necessidade e informe o prazo.';return;}
   const mensagem='Piloto de fechamento contábil\n\nNecessidade: '+necessidade+'\nPrazo: '+prazo+'\nOrçamento: '+(orcamento||'Não informado');
   fallback.hidden=true;send.disabled=true;status.textContent='Enviando…';
   try {
-   const response=await fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,contato,assunto:'Agentes de IA',mensagem,consentimento:fd.has('consentimento'),website:read('website'),idioma:'pt'})});
+   const response=await fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,contato,assunto:'Piloto contábil',mensagem,consentimento:fd.has('consentimento'),website:read('website'),idioma:'pt'})});
    if(!response.ok||!(response.headers.get('Content-Type')||'').includes('application/json'))throw new Error('Sem confirmação do servidor');
+   const recibo=await response.json();if(!recibo.recebido||!Number.isInteger(recibo.referencia))throw new Error('Sem referência do servidor');
    status.textContent='Pedido recebido. Bernardo responderá pelo e-mail informado. Nenhuma contratação foi feita.';form.reset();
   } catch {
    status.textContent='Não consegui confirmar o envio pelo formulário. Se preferir, abra seu aplicativo de e-mail e envie o pedido por lá.';
