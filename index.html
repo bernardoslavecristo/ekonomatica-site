@@ -13,7 +13,7 @@
 <header class="site-header">
   <a class="identity" href="/" aria-label="Ekonomática, página inicial"><span class="identity-mark">✳</span> ekonomática<span class="identity-dot">.</span></a>
   <div class="header-status"><span class="signal"></span> SISTEMAS INTELIGENTES <span class="header-meta">/ BR · PY</span></div>
-  <nav class="header-nav" aria-label="Navegação principal"><a href="#solucoes">Soluções</a><a href="automacao-empresarial.html">Serviços PT / EN / ES</a><a href="#portfolio">Portfólio</a><a href="como-trabalhamos.html">Como trabalhamos</a><a href="ferramentas.html">Diagnóstico</a><a href="apresentacoes.html">Vídeos</a><a class="nav-cta" href="#contato">Iniciar projeto </a></nav>
+  <nav class="header-nav" aria-label="Navegação principal"><a href="#solucoes">Soluções</a><a href="#piloto-contabil">Piloto contábil</a><a href="automacao-empresarial.html">Serviços PT / EN / ES</a><a href="#portfolio">Portfólio</a><a href="como-trabalhamos.html">Como trabalhamos</a><a href="ferramentas.html">Diagnóstico</a><a href="apresentacoes.html">Vídeos</a><a class="nav-cta" href="#contato">Iniciar projeto </a></nav>
 </header>
 <main id="experiencia">
   <div class="rail" aria-hidden="true"><span class="rail-line"></span><span class="rail-label">01 / 04</span><span class="rail-line rail-line-lower"></span></div>
@@ -77,6 +77,46 @@
   </section>
   <section class="final-section" id="metodologia"><div class="final-inner"><p class="kicker"><span class="kicker-line"></span> MÉTODO E RESPONSABILIDADE</p><h2>Da necessidade à <em>solução validada.</em></h2><p>Diagnóstico, requisitos, proposta, desenvolvimento, testes, implantação controlada, documentação e suporte. Conheça também o Projeto-Piloto Empresarial de IA, com escopo, indicadores e critérios de aceitação.</p><div class="final-actions"><a class="primary-cta" href="como-trabalhamos.html">Como trabalhamos </a><a class="text-cta" href="como-trabalhamos.html#piloto">Projeto-piloto empresarial </a></div></div></section>
   <section class="commercial-section" id="sobre" aria-labelledby="about-title"><div class="portfolio-wrap about-grid"><div><p class="kicker">QUEM CONDUZ SEU PROJETO</p><h2 id="about-title">Bernardo de Paula Carvalho</h2><p>Fundador da Ekonomática e responsável pela condução técnica e comercial. Trabalho com automação n8n, Python, APIs, integrações e agentes de IA.</p><p>Minha formação em Economia, MBA em Finanças Corporativas e treinamento em Data Science complementam o foco técnico com análise de processos e viabilidade.</p></div><div class="solution-card"><h3>Comece com uma entrega delimitada</h3><p>Escolhemos um processo, avaliamos os sistemas e definimos o que será entregue, como testar e quem aprova.</p><p>Investimento, cronograma, custos de APIs e suporte são combinados na proposta, antes do desenvolvimento.</p><a href="como-trabalhamos.html#piloto">Ver as condições do piloto</a></div></div></section>
+  <section class="commercial-section" id="piloto-contabil" aria-labelledby="piloto-contabil-title">
+    <div class="portfolio-wrap"><p class="kicker">PILOTO PAGO PARA ESCRITÓRIOS CONTÁBEIS</p>
+    <h2 id="piloto-contabil-title">Saiba o que falta antes do fechamento</h2>
+    <p>Começamos por uma competência: o agente acompanha quais documentos são esperados e alerta sua equipe sobre as pendências. O piloto é demonstrado primeiro com dados fictícios, sem acesso aos sistemas dos seus clientes.</p>
+    <form class="solution-card" id="piloto-contabil-form" style="display:grid;gap:.85rem;max-width:42rem" aria-describedby="piloto-contabil-priv">
+      <label>Seu nome profissional <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="nome" autocomplete="name" maxlength="100" required></label>
+      <label>E-mail de trabalho <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="contato" type="email" autocomplete="email" maxlength="160" required></label>
+      <label>O que está travando o fechamento? <textarea style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="necessidade" minlength="10" maxlength="550" rows="3" required></textarea></label>
+      <label>Para quando precisa? <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="prazo" maxlength="90" placeholder="Ex.: antes do próximo fechamento" required></label>
+      <label>Faixa de orçamento (opcional) <input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" name="orcamento" maxlength="80"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <p id="piloto-contabil-priv">Use só informações comerciais. Não envie documentos fiscais, CPF, CNPJ, senhas ou dados de clientes. <a href="privacidade.html">Aviso de privacidade</a>.</p>
+      <label><input type="checkbox" name="consentimento" required> Autorizo o uso destes dados para analisar e responder a este pedido.</label>
+      <button type="submit" class="primary-cta">Pedir proposta de piloto</button>
+      <div id="piloto-contabil-status" role="status" aria-live="polite"></div>
+      <a id="piloto-contabil-email" hidden>Abrir pedido no e-mail</a>
+      <noscript><p>Envie seu contato, necessidade e prazo por <a href="mailto:contato@ekonomatica.com.br?subject=Piloto%20cont%C3%A1bil">e-mail</a>.</p></noscript>
+    </form>
+    <p>O pedido não gera cobrança. Bernardo avalia o escopo e propõe preço e prazo antes de qualquer compromisso.</p></div>
+  </section>
+  <script>(()=>{
+ const form=document.getElementById('piloto-contabil-form'),send=form.querySelector('button'),status=document.getElementById('piloto-contabil-status'),fallback=document.getElementById('piloto-contabil-email');
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!form.reportValidity()||send.disabled)return;
+  const fd=new FormData(form),read=k=>String(fd.get(k)||'').trim();
+  const nome=read('nome'),contato=read('contato'),necessidade=read('necessidade'),prazo=read('prazo'),orcamento=read('orcamento');
+  if(!nome||necessidade.length<10||!prazo){status.textContent='Preencha seu nome, descreva a necessidade e informe o prazo.';return;}
+  const mensagem='Piloto de fechamento contábil\n\nNecessidade: '+necessidade+'\nPrazo: '+prazo+'\nOrçamento: '+(orcamento||'Não informado');
+  fallback.hidden=true;send.disabled=true;status.textContent='Enviando…';
+  try {
+   const response=await fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,contato,assunto:'Agentes de IA',mensagem,consentimento:fd.has('consentimento'),website:read('website'),idioma:'pt'})});
+   if(!response.ok||!(response.headers.get('Content-Type')||'').includes('application/json'))throw new Error('Sem confirmação do servidor');
+   status.textContent='Pedido recebido. Bernardo responderá pelo e-mail informado. Nenhuma contratação foi feita.';form.reset();
+  } catch {
+   status.textContent='Não consegui confirmar o envio pelo formulário. Se preferir, abra seu aplicativo de e-mail e envie o pedido por lá.';
+   fallback.href='mailto:contato@ekonomatica.com.br?subject='+encodeURIComponent('Piloto contábil — Ekonomática')+'&body='+encodeURIComponent('Nome: '+nome+'\nE-mail: '+contato+'\n\n'+mensagem);
+   fallback.hidden=false;
+  } finally {send.disabled=false;}
+ });
+})();</script>
   <section class="final-section" id="contato"><div class="final-inner"><p class="kicker"><span class="kicker-line"></span> PRÓXIMO PASSO</p><h2>Conte o processo.<br><em>Definimos a primeira entrega.</em></h2><p>Fale diretamente com Bernardo. Informe o que faz hoje, quais sistemas usa e o que precisa melhorar. O próximo passo é avaliar o escopo e preparar uma proposta de piloto.</p><div class="final-actions"><button type="button" class="primary-cta" data-open-contact>Descrever meu projeto para Bernardo</button><a class="text-cta" href="mailto:contato@ekonomatica.com.br">Enviar e-mail diretamente</a></div><p class="honesty">Escopo, investimento e prazo sob proposta. Atendimento remoto. Demonstrações e simulações não comprovam resultados em produção.</p></div></section>
   <section class="final-section" id="galeria-3d"><div class="final-inner"><p class="kicker"><span class="kicker-line"></span> GALERIA 3D INTERATIVA</p><h2>Explore os projetos <em>por todos os ângulos.</em></h2><p>Objetos tridimensionais conceituais com rotação pelo dedo, acompanhados do estágio real de cada projeto e links para evidências.</p><div class="final-actions"><a class="primary-cta" href="galeria-3d.html">Explorar galeria 3D </a></div></div></section>
 </main>
